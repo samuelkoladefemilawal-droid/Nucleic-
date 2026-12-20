@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BCM 213 Nucleic Acids CBT</title>
+<meta name="theme-color" content="#130a0d">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7a0c1c;--red2:#4f0612;--yel:#ffc928;--bg:#faf4f2;--ink:#241216;--mut:#7d6a6e;--ok:#16a34a;--bad:#dc2626;--r:22px}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:90px}
+#app{max-width:760px;margin:auto;padding:14px}
+.hero{background:linear-gradient(145deg,var(--red),var(--red2));color:#fff;border-radius:28px;padding:22px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--yel);opacity:.18}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.who img{width:54px;height:54px;border-radius:50%;border:3px solid var(--yel);object-fit:cover}
+.who small{opacity:.8;font-size:12px;display:block}.who b{font-size:15px}
+h1{font-size:26px;font-weight:800;line-height:1.15}h2{font-size:18px;font-weight:800;margin:20px 0 10px}
+.pill{display:inline-block;background:var(--yel);color:var(--red2);font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px;margin-bottom:10px}
+.card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 6px 22px rgba(80,10,20,.07);margin-top:12px}
+input{width:100%;padding:15px 16px;border-radius:16px;border:2px solid #eadcdc;font:inherit;margin-top:8px;background:#fff}
+input:focus{outline:none;border-color:var(--red)}
+label{font-size:12px;font-weight:600;color:var(--mut);display:block;margin-top:10px}
+.btn{border:0;font:inherit;font-weight:800;border-radius:99px;padding:15px 22px;cursor:pointer;background:var(--red);color:#fff;font-size:15px}
+.btn.y{background:var(--yel);color:var(--red2)}.btn.g{background:#f4e6e6;color:var(--red)}.btn.w{background:#fff;color:var(--red)}
+.btn.full{width:100%}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.4}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.sp{justify-content:space-between}
+.ex{display:flex;gap:14px;align-items:center}.ex .ic{width:52px;height:52px;border-radius:16px;background:var(--red);color:var(--yel);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.ex p{font-size:13px;color:var(--mut)}.ex b{font-size:16px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.bar{height:8px;background:#ead9d9;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--yel))}
+.tm{background:var(--red);color:var(--yel);font-weight:800;padding:8px 14px;border-radius:99px;font-variant-numeric:tabular-nums}
+.q{font-size:18px;font-weight:700;line-height:1.45}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #eadcdc;border-radius:18px;padding:14px;margin-top:10px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt b{width:32px;height:32px;border-radius:50%;background:#f4e6e6;color:var(--red);display:grid;place-items:center;flex:none;font-size:13px}
+.opt.sel{border-color:var(--red);background:#fff4f4}.opt.sel b{background:var(--red);color:#fff}
+.opt.ok{border-color:var(--ok);background:#effbf3}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:#fff1f1}.opt.no b{background:var(--bad);color:#fff}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
+.pal button{height:42px;border-radius:12px;border:2px solid #eadcdc;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.pal .a{background:var(--red);color:#fff;border-color:var(--red)}.pal .f{background:var(--yel);border-color:var(--yel);color:var(--red2)}.pal .c{outline:3px solid var(--red2)}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:14px auto}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--red2);display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff}
+.exp{background:#fff9e0;border-left:4px solid var(--yel);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px}
+.tag{font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px}.tag.ok{background:#dcfce7;color:#166534}.tag.no{background:#fee2e2;color:#991b1b}
+.fc{perspective:1200px;height:430px;margin-top:12px}
+.fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fi.fl{transform:rotateY(180deg)}
+.fs{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;padding:22px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.fs.f{background:#fff;box-shadow:0 8px 26px rgba(80,10,20,.12);border:2px solid #f0dede}
+.fs.b{background:linear-gradient(150deg,var(--red),var(--red2));color:#fff;transform:rotateY(180deg)}
+.fs .li{font-size:14px;margin-top:8px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #f0e3e3;white-space:nowrap}th{color:var(--mut);font-size:11px;text-transform:uppercase}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st div{background:var(--red);color:#fff;border-radius:18px;padding:14px}.st b{display:block;font-size:22px;color:var(--yel)}.st span{font-size:11px;opacity:.85}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(80,10,20,.1);z-index:9;border-radius:24px 24px 0 0}
+nav button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--mut);padding:6px 18px;border-radius:16px;cursor:pointer}
+nav button.on{background:#f8e7e7;color:var(--red)}nav button span{display:block;font-size:20px}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin:26px 0}
+.modal{position:fixed;inset:0;background:rgba(40,5,10,.6);display:grid;place-items:center;z-index:20;padding:20px}.modal .card{max-width:380px;width:100%}
+
+:root{--bg:#130a0d;--ink:#f7eef0;--mut:#b99ca3;--sh:0 8px 22px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.35);--sh2:0 4px 12px rgba(0,0,0,.4);--cd:#201216;--ln:#38212761}
+body{background:var(--bg);color:var(--ink)}
+.card,.fs.f,nav{background:var(--cd);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.04)}
+.hero{box-shadow:0 14px 34px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.4)}
+.who img{box-shadow:0 4px 12px rgba(0,0,0,.5)}
+input{background:#170d10;color:var(--ink);border-color:#3b2328;box-shadow:inset 0 2px 5px rgba(0,0,0,.4)}
+input::placeholder{color:#7d6268}input:focus{border-color:var(--yel)}
+.top{background:var(--bg)}
+.btn{box-shadow:var(--sh2)}.btn.g{background:#2d1a1f;color:#ffd9de}.btn.w{background:#2d1a1f;color:var(--yel)}.btn.y{color:var(--red2)}
+.btn.g:disabled,.btn:disabled{box-shadow:none}
+.pill{box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.bar{background:#2f1c21;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.opt{background:#271519;border-color:#3b2328;color:var(--ink);box-shadow:var(--sh2)}
+.opt b{background:#3a2026;color:var(--yel)}
+.opt.sel{background:#3a1520;border-color:var(--yel)}.opt.sel b{background:var(--yel);color:var(--red2)}
+.opt.ok{background:#12301e;border-color:#22c55e}.opt.no{background:#3b1416;border-color:#ef4444}
+.pal button{background:#271519;border-color:#3b2328;color:var(--ink);box-shadow:var(--sh2)}
+.pal .a{background:var(--red);border-color:var(--red)}.pal .f{background:var(--yel);color:var(--red2)}.pal .c{outline-color:#fff}
+.exp{background:#2e2410;color:#ffe9a8}.fs.b .exp{background:rgba(0,0,0,.28);color:#fff!important}
+.fs.f{border-color:#3b2328}.fs.b{box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.tag.ok{background:#12301e;color:#86efac}.tag.no{background:#3b1416;color:#fca5a5}
+th,td{border-bottom-color:#38212a}
+nav{box-shadow:0 -8px 24px rgba(0,0,0,.55)}nav button.on{background:#3a1520;color:var(--yel)}
+.ex .ic{box-shadow:var(--sh2)}.st div{box-shadow:var(--sh)}
+.modal{background:rgba(0,0,0,.72)}
+</style></head><body>
+<div id="app"></div>
+<nav id="nav"><button data-v="home"><span>🏠</span>Home</button><button data-v="fc"><span>🗂️</span>Flashcards</button><button data-v="admin"><span>🔐</span>Admin</button></nav>
+<script>
+/* ===== CONFIG ===== */
+const ADMIN_PW_B64="U2FmZWxhdy4xMjM=";      // admin password (base64)
+const REMOTE_URL="";              // optional: your server endpoint (POST saves a result, GET returns JSON array)
+const PHOTO="data:image/jpeg;base64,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";
+const MINUTES=70;
+/* ===== CONTENT (derived from BCM 213 lecture note) group|term|description ===== */
+const FACTS=`1|Nucleic acids|Polymers of nucleotides joined by phosphodiester bonds
+1|Phosphate backbone|Gives nucleic acids a net negative charge at physiological pH
+1|260 nm|Wavelength of strong UV absorption used to quantify nucleic acids
+1|DNA|Principal hereditary material, containing deoxyribose and thymine
+1|2′-hydroxyl group|Makes RNA more prone to alkaline hydrolysis than DNA
+2|Ribose|Pentose sugar with a hydroxyl group at C2′
+2|2-Deoxyribose|Pentose sugar with hydrogen instead of hydroxyl at C2′
+2|Purines|Two-ring bases: adenine and guanine
+2|Pyrimidines|One-ring bases: cytosine, thymine and uracil
+2|Thymine|5-methyluracil, the pyrimidine that replaces uracil in DNA
+2|Uracil|Pyrimidine found mainly in RNA in place of thymine
+2|Cytosine|4-amino-2-oxopyrimidine
+2|Guanine|2-amino-6-oxopurine
+2|Adenine|6-aminopurine
+3|A–T pair|Joined by two hydrogen bonds in DNA
+3|G–C pair|Joined by three hydrogen bonds; high content raises Tm
+3|A–U pair|Two hydrogen bonds, found in RNA duplexes and RNA–DNA hybrids
+3|Tautomerism|Rare base forms that alter hydrogen bonding and cause occasional mispairing
+3|5-Methylcytosine|Modified base found in DNA
+3|7-Methylguanosine|Modified nucleoside forming the eukaryotic mRNA cap
+4|Nucleoside|Nitrogenous base attached to a pentose sugar, with no phosphate
+4|Nucleotide|Nucleoside carrying one or more phosphate groups
+4|β-N-glycosidic bond|Links the base to the sugar in a nucleoside
+4|N9|Purine nitrogen that bonds to C1′ of the sugar
+4|Adenosine|Adenine linked to ribose
+4|Thymidine|Deoxyribonucleoside of thymine
+4|Uridine|Ribonucleoside of uracil
+4|Cytidine|Ribonucleoside of cytosine
+5|ATP|Major cellular energy currency and phosphate donor
+5|GTP|Powers steps in protein synthesis and regulates G-proteins
+5|UTP|Supports glycogen synthesis through UDP-glucose
+5|cAMP|Second messenger in adrenaline and glucagon signalling
+5|cGMP|Second messenger in nitric oxide signalling and phototransduction
+5|NAD⁺|Nucleotide-containing coenzyme in oxidation–reduction reactions
+6|3′–5′ phosphodiester bond|Joins the 3′-oxygen of one sugar to the 5′ carbon of the next
+6|Free 3′-OH|Group to which polymerases add the incoming nucleotide
+6|B-DNA|Right-handed helix with about 10.5 bp per turn; the usual physiological form
+6|A-DNA|Right-handed, shorter and wider helix favoured by dehydration
+6|Z-DNA|Left-handed helix with a zig-zag backbone
+6|Antiparallel|Orientation of the two strands of the double helix
+6|Denaturation|Strand separation that does not cleave the phosphodiester backbone
+6|Melting temperature (Tm)|Temperature at which half of the duplexes are denatured
+6|Semiconservative replication|Each daughter DNA has one parental and one new strand
+7|mRNA|Carries coding information to ribosomes; has a 5′ cap and poly(A) tail in eukaryotes
+7|tRNA|Adaptor with an anticodon and 3′-CCA end that delivers amino acids
+7|rRNA|Structural and catalytic core of the ribosome
+7|snRNA|Takes part in pre-mRNA splicing
+7|snoRNA|Guides processing and chemical modification of rRNA
+7|miRNA/siRNA|Short RNAs that repress or degrade target mRNA
+7|lncRNA|Long non-coding RNA that regulates chromatin and transcription
+8|Cloverleaf|Secondary structure of tRNA
+8|L-shape|Tertiary structure of tRNA
+8|Acceptor stem|tRNA region at the 3′ end where the amino acid attaches by an ester bond
+8|Anticodon arm|tRNA region that pairs with the complementary mRNA codon
+8|D arm|tRNA arm containing dihydrouridine that aids synthetase recognition
+8|Transcription|Synthesis of RNA from a DNA template by RNA polymerase, 5′→3′
+8|Pre-mRNA processing|5′ capping, intron splicing and 3′ polyadenylation
+8|Translation|Ribosomal reading of mRNA codons to build a polypeptide
+9|Nucleosome|About 147 bp of DNA wrapped around a histone octamer
+9|Histone octamer|Two each of H2A, H2B, H3 and H4
+9|Histone H1|Linker histone that is not part of the core octamer
+9|Euchromatin|Loosely packed, transcriptionally active, gene-rich chromatin
+9|Heterochromatin|Densely packed, darkly staining, generally inactive chromatin
+9|Histones|Basic proteins rich in lysine and arginine that bind DNA
+10|RNA polymerase I|Synthesises most rRNA
+10|RNA polymerase II|Synthesises mRNA and some small RNAs
+10|RNA polymerase III|Synthesises tRNA and 5S rRNA
+10|Topoisomerases|Relieve DNA supercoiling and torsional stress
+10|Lamins|Form the nuclear lamina beneath the inner nuclear membrane
+10|Transcription factors|Bind specific DNA sequences to activate or repress transcription`.split('\n').map(l=>{const[g,t,d]=l.split('|');return{g,t,d}});
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s),L="ABCD";
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(x,r)=>{const a=x.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const BANK={};
+function bank(e){if(BANK[e])return BANK[e];const r=rng(e*7919+13),k=e===1?'t':'d';
+ const qs=FACTS.map(f=>{const o=shuf([f,...shuf(FACTS.filter(x=>x.g===f.g&&x!==f),r).slice(0,3)],r);
+  return{q:e===1?`Identify the term described: ${f.d}.`:`Which statement correctly describes ${f.t}?`,o:o.map(x=>x[k]),a:o.indexOf(f),x:`${f.t} — ${f.d}.`}});
+ return BANK[e]=shuf(qs,r)}
+const DB={k:'bcm213_cbt_results',m:[],get(){try{return JSON.parse(localStorage.getItem(this.k)||'[]')}catch(e){return this.m}},set(v){this.m=v;try{localStorage.setItem(this.k,JSON.stringify(v))}catch(e){}}};
+async function saveResult(r){DB.set([...DB.get(),r]);if(REMOTE_URL)try{await fetch(REMOTE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)})}catch(e){}}
+const S={user:{name:'',id:''},e:1,qs:[],ans:[],flag:[],i:0,left:0,tm:null,fcE:1,fc:[],fi:0,fl:false,known:{},adm:false,pal:false};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function nav(v){clearInterval(S.tm);S.v=v;$('#nav').style.display=v==='cbt'?'none':'flex';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({home,fc:flash,admin,cbt,res})[v]();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.v));
+const foot='<div class="foot">CBT created by <b>Kolade Femi-Lawal</b><br>Source: BCM 213 Nucleic Acids · Dr. Bassey, M. I.</div>';
+/* ===== HOME ===== */
+function home(){$('#app').innerHTML=`
+<div class="hero"><div class="who"><img src="${PHOTO}" alt="Kolade Femi-Lawal"><div><small>Created by</small><b>Kolade Femi-Lawal</b></div></div>
+<span class="pill">BCM 213 · CBT</span><h1>Chemistry of Nucleic Acids</h1><p style="opacity:.85;margin-top:8px;font-size:14px">Two timed exams · 70 questions each · instant results and flashcards</p></div>
+<div class="card"><b>Candidate details</b>
+<label>Full name</label><input id="nm" placeholder="e.g. Ada Okafor" value="${esc(S.user.name)}">
+<label>Matric / ID number</label><input id="id" placeholder="e.g. 21/0456" value="${esc(S.user.id)}"></div>
+<h2>Choose an exam</h2>
+${[1,2].map(e=>`<div class="card"><div class="ex"><div class="ic">${e===1?'I':'II'}</div><div><b>Exam ${e===1?'I':'II'}</b><p>70 questions · ${MINUTES} minutes · ${e===1?'Identify the term':'Select the correct statement'}</p></div></div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="start(${e})">Start CBT</button><button class="btn g" onclick="S.fcE=${e};nav('fc')">Flashcards</button></div></div>`).join('')}${foot}`}
+function start(e){const n=$('#nm').value.trim(),i=$('#id').value.trim();if(n.length<2||!i){alert('Please enter your full name and matric/ID number.');return}
+ S.user={name:n,id:i};S.e=e;S.qs=bank(e);S.ans=Array(70).fill(-1);S.flag=Array(70).fill(false);S.i=0;S.left=MINUTES*60;S.pal=false;nav('cbt')}
+/* ===== CBT ===== */
+function cbt(){S.tm=setInterval(()=>{S.left--;const t=$('#tm');if(t)t.textContent=fmt(S.left);if(S.left<=0){clearInterval(S.tm);submit(true)}},1000);drawQ()}
+function drawQ(){const q=S.qs[S.i],n=S.ans.filter(a=>a>=0).length;
+$('#app').innerHTML=`<div class="top"><div class="row sp"><b style="flex:none">Exam ${S.e===1?'I':'II'}</b><span class="tm" id="tm" style="flex:none">${fmt(S.left)}</span></div>
+<div class="bar"><i style="width:${n/70*100}%"></i></div><p style="font-size:12px;color:var(--mut);margin-top:6px">${n} of 70 answered</p></div>
+<div class="card"><span class="pill">Question ${S.i+1} / 70</span><p class="q">${esc(q.q)}</p>
+${q.o.map((o,k)=>`<button class="opt ${S.ans[S.i]===k?'sel':''}" onclick="S.ans[S.i]=${k};drawQ()"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+<div class="row" style="margin-top:14px"><button class="btn g" ${S.i?'':'disabled'} onclick="S.i--;drawQ()">← Prev</button><button class="btn ${S.flag[S.i]?'y':'g'}" onclick="S.flag[S.i]=!S.flag[S.i];drawQ()">⚑ Flag</button><button class="btn" ${S.i<69?'':'disabled'} onclick="S.i++;drawQ()">Next →</button></div>
+<div class="card"><div class="row sp"><b>Question palette</b><button class="btn g" style="flex:none;padding:8px 14px" onclick="S.pal=!S.pal;drawQ()">${S.pal?'Hide':'Show'}</button></div>
+${S.pal?`<div class="pal" style="margin-top:12px">${S.qs.map((_,k)=>`<button class="${S.ans[k]>=0?'a':''} ${S.flag[k]?'f':''} ${k===S.i?'c':''}" onclick="S.i=${k};drawQ()">${k+1}</button>`).join('')}</div>`:''}</div>
+<button class="btn y full" style="margin-top:14px" onclick="confirmSub()">Submit exam</button>`}
+function confirmSub(){const un=S.ans.filter(a=>a<0).length,m=document.createElement('div');m.className='modal';
+m.innerHTML=`<div class="card"><h2 style="margin-top:0">Submit exam?</h2><p style="color:var(--mut);font-size:14px">${un?un+' question(s) unanswered.':'All questions answered.'} You cannot change answers after submitting.</p><div class="row" style="margin-top:16px"><button class="btn g" id="c">Cancel</button><button class="btn" id="s">Submit</button></div></div>`;
+document.body.appendChild(m);m.querySelector('#c').onclick=()=>m.remove();m.querySelector('#s').onclick=()=>{m.remove();submit()}}
+function submit(){clearInterval(S.tm);const sc=S.qs.reduce((s,q,k)=>s+(S.ans[k]===q.a?1:0),0);
+ S.r={name:S.user.name,id:S.user.id,exam:S.e===1?'Exam I':'Exam II',score:sc,total:70,pct:Math.round(sc/70*100),time:fmt(MINUTES*60-Math.max(S.left,0)),date:new Date().toISOString()};saveResult(S.r);nav('res')}
+function res(){const r=S.r,g=r.pct>=70?'Excellent':r.pct>=50?'Pass':'Needs more study';
+$('#app').innerHTML=`<div class="hero" style="text-align:center"><small style="opacity:.8">${esc(r.name)} · ${esc(r.exam)}</small>
+<div class="ring" style="background:conic-gradient(var(--yel) ${r.pct}%,rgba(255,255,255,.2) 0)"><div>${r.pct}%</div></div><h1>${r.score} / 70</h1><p style="margin-top:6px">${g} · time used ${r.time}</p></div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="nav('home')">Home</button><button class="btn y" onclick="S.fcE=S.e;nav('fc')">Study flashcards</button></div>
+<h2>Review</h2>${S.qs.map((q,k)=>{const ok=S.ans[k]===q.a;return`<div class="card"><div class="row sp"><b style="flex:none">Q${k+1}</b><span class="tag ${ok?'ok':'no'}" style="flex:none">${S.ans[k]<0?'Skipped':ok?'Correct':'Wrong'}</span></div><p class="q" style="font-size:15px;margin-top:8px">${esc(q.q)}</p>
+${q.o.map((o,j)=>`<div class="opt ${j===q.a?'ok':j===S.ans[k]?'no':''}" style="padding:9px 12px;margin-top:6px;font-size:14px"><b>${L[j]}</b>${esc(o)}</div>`).join('')}<div class="exp">${esc(q.x)}</div></div>`}).join('')}${foot}`}
+/* ===== FLASHCARDS ===== */
+function flash(){if(!S.fc.length||S.fcLoaded!==S.fcE){S.fc=bank(S.fcE);S.fcLoaded=S.fcE;S.fi=0;S.fl=false;S.known={}}
+const q=S.fc[S.fi],k=Object.keys(S.known).filter(x=>S.known[x]===S.fcE).length;
+$('#app').innerHTML=`<div class="top"><h1 style="font-size:22px">Flashcards</h1><div class="row" style="margin-top:10px"><button class="btn ${S.fcE===1?'':'g'}" onclick="S.fcE=1;flash()">Exam I</button><button class="btn ${S.fcE===2?'':'g'}" onclick="S.fcE=2;flash()">Exam II</button></div>
+<div class="bar"><i style="width:${(S.fi+1)/70*100}%"></i></div><p style="font-size:12px;color:var(--mut);margin-top:6px">Card ${S.fi+1} of 70 · ${k} marked known</p></div>
+<div class="fc"><div class="fi ${S.fl?'fl':''}" onclick="S.fl=!S.fl;flash()"><div class="fs f"><span class="pill" style="align-self:flex-start">Question</span><p class="q">${esc(q.q)}</p>${q.o.map((o,j)=>`<p class="li"><b style="color:var(--red)">${L[j]}.</b> ${esc(o)}</p>`).join('')}<p style="font-size:12px;color:var(--mut);margin-top:14px">Tap card to flip</p></div>
+<div class="fs b"><span class="pill" style="align-self:flex-start">Answer</span><p class="q">${L[q.a]}. ${esc(q.o[q.a])}</p><div class="exp" style="color:var(--ink)">${esc(q.x)}</div></div></div></div>
+<div class="row" style="margin-top:14px"><button class="btn g" onclick="fcGo(-1)">← Prev</button><button class="btn y" onclick="S.known[S.fi+'-'+S.fcE]=S.fcE;fcGo(1)">✓ Got it</button><button class="btn" onclick="fcGo(1)">Next →</button></div>
+<button class="btn g full" style="margin-top:10px" onclick="S.fc=shuf(S.fc,Math.random);S.fi=0;S.fl=false;flash()">🔀 Shuffle cards</button>${foot}`}
+function fcGo(d){S.fi=(S.fi+d+70)%70;S.fl=false;flash()}
+/* ===== ADMIN ===== */
+function admin(){if(!S.adm){$('#app').innerHTML=`<div class="hero"><span class="pill">Restricted</span><h1>Admin login</h1></div><div class="card"><label>Password</label><input id="pw" type="password" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')login()"><button class="btn full" style="margin-top:14px" onclick="login()">Unlock</button><p id="er" style="color:var(--bad);font-size:13px;margin-top:10px"></p></div>`;return}
+dash()}
+function login(){if(btoa($('#pw').value)===ADMIN_PW_B64){S.adm=true;dash()}else $('#er').textContent='Incorrect password.'}
+async function dash(f=''){let d=DB.get();if(REMOTE_URL)try{const r=await (await fetch(REMOTE_URL)).json();d=[...d,...r.filter(x=>!d.some(y=>y.date===x.date&&y.id===x.id))]}catch(e){}
+const rows=d.filter(x=>(x.name+x.id+x.exam).toLowerCase().includes(f.toLowerCase())).reverse(),avg=d.length?Math.round(d.reduce((s,x)=>s+x.pct,0)/d.length):0,pass=d.length?Math.round(d.filter(x=>x.pct>=50).length/d.length*100):0;
+$('#app').innerHTML=`<div class="hero"><span class="pill">Admin</span><h1>CBT results database</h1></div>
+<div class="st" style="margin-top:12px"><div><b>${d.length}</b><span>Attempts</span></div><div><b>${avg}%</b><span>Average</span></div><div><b>${pass}%</b><span>Pass rate (≥50)</span></div></div>
+<div class="card"><input id="sr" placeholder="Search name, ID or exam…" value="${esc(f)}" oninput="dash(this.value)" style="margin:0 0 12px"><div style="overflow-x:auto"><table><tr><th>Name</th><th>ID</th><th>Exam</th><th>Score</th><th>%</th><th>Time</th><th>Date</th></tr>
+${rows.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.id)}</td><td>${esc(x.exam)}</td><td>${x.score}/${x.total}</td><td><span class="tag ${x.pct>=50?'ok':'no'}">${x.pct}%</span></td><td>${esc(x.time)}</td><td>${new Date(x.date).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--mut)">No results yet.</td></tr>'}</table></div></div>
+<div class="row" style="margin-top:12px"><button class="btn y" onclick="csv()">Export CSV</button><button class="btn g" onclick="jsn()">Export JSON</button></div>
+<div class="row" style="margin-top:10px"><button class="btn g" onclick="$('#imp').click()">Import JSON</button><button class="btn g" onclick="if(confirm('Delete ALL results?')){DB.set([]);dash()}">Clear all</button></div>
+<input type="file" id="imp" accept=".json" hidden onchange="imp(this.files[0])"><button class="btn w full" style="margin-top:10px" onclick="S.adm=false;admin()">Log out</button>`;
+const s=$('#sr');if(s&&f){s.focus();s.setSelectionRange(f.length,f.length)}}
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+function csv(){const c=s=>'"'+String(s).replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';dl('bcm213_results.csv',['Name,ID,Exam,Score,Total,Percent,Time,Date',...DB.get().map(x=>[x.name,x.id,x.exam,x.score,x.total,x.pct,x.time,x.date].map(c).join(','))].join('\n'),'text/csv')}
+function jsn(){dl('bcm213_results.json',JSON.stringify(DB.get(),null,1),'application/json')}
+function imp(f){if(!f)return;f.text().then(t=>{try{const n=JSON.parse(t),o=DB.get();DB.set([...o,...n.filter(x=>!o.some(y=>y.date===x.date&&y.id===x.id))]);dash()}catch(e){alert('Invalid file')}})}
+nav('home');
+</script></body></html>
